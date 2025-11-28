@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culturas Oceânicas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+    }
+
+/* Cabeçalho fixo */
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: 0.3s;
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 51, 89, 0.95); /* azul escuro */
+}
+
+/* Cabeçalho após rolar para fora da sessão inicial */
+header.scrolled {
+  background: #ffffff; /* quando sair da seção inicial, o cabeçalho fica branco */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+/* Logo */
+header .logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  transition: 0.3s;
+}
+
+header.scrolled .logo {
+  color: #003359; /* a logo fica azul escuro ao sair da seção inicial */
+}
+
+/* Menu de navegação - alinhamento horizontal */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 35px; /* distância entre os itens do menu */
+}
+
+/* Estilo de cada item do menu */
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: .3s;
+}
+
+/* Cor de seleção na sessão inicial (fundo claro e texto escuro) */
+header #inicio nav ul li a.active {
+  background: rgba(255, 255, 255, 0.4); /* fundo branco bem clarinho */
+  color: #003359; /* texto azul escuro */
+}
+
+/* Cor de seleção após sair da seção inicial (azul clarinho) */
+header.scrolled nav ul li a.active {
+  background: rgba(0, 191, 255, 0.4); /* fundo azul claro/ciano */
+  color: #003359; /* texto azul escuro */
+}
+
+/* Efeito hover no menu */
+nav ul li a:hover {
+  background: rgba(255, 255, 255, 0.4); /* fundo branco claro */
+  color: #003359 !important; /* texto azul escuro */
+}
+
+/* Mudança de cor de texto para preto após rolar para fora da seção inicial */
+header.scrolled nav ul li a,
+header.scrolled .logo {
+  color: black; /* cor do texto do menu e logo em preto após sair da seção inicial */
+}
+
+
+
+    /* SESSÕES FULL SCREEN */
+    section {
+      width: 100%;
+      height: 100vh;
+      padding-top: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* SESSÃO INÍCIO */
+#inicio {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 120px;
+  background: url('inicio.jpg') center/cover no-repeat;
+  background-size: cover;
+}
+
+#inicio h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+#inicio p {
+  font-size: 24px;
+  color: white;
+  margin-bottom: 40px;
+}
+
+
+
+#explorarBtn {
+  margin-top: 40px;
+  padding: 16px 32px;
+  background-color: #003359;
+  color: white;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#explorarBtn:hover {
+  background-color: #1b77c5;
+  transform: translateY(4px);
+}
+
+#explorarBtn .arrow {
+  transition: transform 0.3s ease;
+}
+
+#explorarBtn:hover .arrow {
+  transform: translateY(5px);
+}
+
+#explorarBtn .arrow:before {
+  content: '↓';
+  font-size: 24px;
+}
+
+
+    /* GALERIA */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      width: 80%;
+      margin-top: 40px;
+    }
+
+    .galeria img {
+      width: 100%;
+      border-radius: 18px;
+      transition: 0.4s;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.07);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #003359;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header" data-anim="clickable">
+    <div class="logo">🌊 Culturas Oceânicas</div>
+  </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio" class="active">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#culturas">Culturas</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
+        <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- INÍCIO -->
+<section id="inicio">
+    <h1>Culturas Oceânicas</h1>
+    <p>IFPI na Praça</p>
+      <p style="font-size: 18px; max-width: 700px; margin-bottom: 40px; opacity: 0.8;">
+    Um mergulho nas tradições, histórias e modos de vida de povos que construíram suas identidades em harmonia com o mar.
+  </p>
+    <button id="explorarBtn">
+  Explorar
+  <span class="arrow"></span> <!-- Adiciona a seta -->
+</button>
+
+  </section>
+
+  <!-- SOBRE --> 
+<section id="sobre" style="background:#f0f3f7; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:180px; height:100vh;">
+  <h1 style="font-family:'Playfair Display', serif; font-size:48px; margin-bottom:10px;">Sobre o Projeto</h1>
+  <div style="width:80px; height:4px; background:#1b77c5; border-radius:4px; margin-bottom:40px;"></div>
+
+  <div style="max-width:900px; text-align:left; color:#3a3a3a; font-size:18px; line-height:1.7;">
+    <p><strong>O IFPI na Praça</strong> é uma iniciativa do Instituto Federal do Piauí que leva conhecimento, cultura e ciência para a comunidade.</p><br>
+    <p>A turma do <strong>2º ano de Informática</strong> desenvolveu este site com o objetivo de apresentar a riqueza das culturas oceânicas — povos que dependem do mar para viver, navegar, se alimentar, celebrar e preservar sua história.</p><br>
+    <p>O projeto busca integrar <strong>educação, tecnologia e cultura</strong> por meio de conteúdos acessíveis e bem produzidos.</p>
+  </div>
+
+  <div style="display:flex; gap:40px; margin-top:60px;">
+    <div style="background:white; padding:40px 50px; border-radius:14px; width:280px; box-shadow:0 4px 14px rgba(0,0,0,0.08); text-align:center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+      <div style="background:#0d6fa7; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:auto; margin-bottom:20px; color:white; font-size:30px;">🏫</div>
+      <h3 style="font-size:22px; margin-bottom:10px;">Educação</h3>
+      <p style="color:#555; font-size:15px;">Compartilhando conhecimento com a comunidade</p>
+    </div>
+
+    <div style="background:white; padding:40px 50px; border-radius:14px; width:280px; box-shadow:0 4px 14px rgba(0,0,0,0.08); text-align:center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+      <div style="background:#0d6fa7; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:auto; margin-bottom:20px; color:white; font-size:30px;">👥</div>
+      <h3 style="font-size:22px; margin-bottom:10px;">Comunidade</h3>
+      <p style="color:#555; font-size:15px;">Levando ciência e cultura para todos</p>
+    </div>
+
+    <div style="background:white; padding:40px 50px; border-radius:14px; width:280px; box-shadow:0 4px 14px rgba(0,0,0,0.08); text-align:center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+      <div style="background:#0d6fa7; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:auto; margin-bottom:20px; color:white; font-size:30px;">📘</div>
+      <h3 style="font-size:22px; margin-bottom:10px;">Tecnologia</h3>
+      <p style="color:#555; font-size:15px;">Integrando inovação e tradição</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Adiciona animação de hover nos boxes de "Educação", "Comunidade" e "Tecnologia"
+  const boxes = document.querySelectorAll('section#sobre div[style*="background:white"]');
+
+  boxes.forEach(box => {
+    box.addEventListener('mouseenter', () => {
+      box.style.transform = 'scale(1.05)';
+      box.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.15)';
+    });
+
+    box.addEventListener('mouseleave', () => {
+      box.style.transform = 'scale(1)';
+      box.style.boxShadow = '0 4px 14px rgba(0,0,0,0.08)';
+    });
+  });
+</script>
+
+  </section>
+<!-- NOVA PÁGINA PARA ISOLAR A PRÓXIMA SESSÃO -->
+<div style="
+  width: 100%;
+  height: 60vh;
+  display: block;
+"></div>
+
+<!-- CULTURAS -->
+<section id="culturas" style="background:#f5f7fa; padding:140px 0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;">
+
+  <div style="width:80%; max-width:1200px; display:flex; align-items:flex-start; justify-content:space-between; gap:60px;">
+
+    <!-- TEXTO -->
+    <div style="flex:1; text-align:left;">
+      <h1 style="font-family:'Playfair Display', serif; font-size:54px; color:#0b2e4d; line-height:1.15;">O que são Culturas<br>Oceânicas?</h1>
+
+      <div style="width:90px; height:4px; background:#1b77c5; border-radius:4px; margin:18px 0 40px 0;"></div>
+
+      <p style="font-size:18px; color:#444; line-height:1.7; max-width:600px;">
+        As <strong>culturas oceânicas</strong> são grupos humanos cujas tradições,
+        crenças e modos de vida estão profundamente ligados ao mar.
+      </p>
+
+      <p style="margin-top:30px; font-size:18px; color:#444;">Esses povos desenvolveram:</p>
+
+      <!-- LISTA -->
+      <div style="margin-top:25px; display:flex; flex-direction:column; gap:20px; font-size:17px; color:#333;">
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="background:#cfe9f6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
+            <svg width="22" height="22" fill="none" stroke="#0b2e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M12 2L19 21 12 17 5 21 12 2z" />
+            </svg>
+          </div>
+          Navegação ancestral avançada
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="background:#cfe9f6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
+            <svg width="22" height="22" fill="none" stroke="#0b2e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M3 2v6l3 2 4-2V2H3z" />
+              <path d="M7 22a5 5 0 0 0 10 0c0-3-5-7-5-7s-5 4-5 7z"/>
+            </svg>
+          </div>
+          Técnicas de pesca sustentável
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="background:#cfe9f6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
+            <svg width="22" height="22" fill="none" stroke="#0b2e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+            </svg>
+          </div>
+          Mitologias centradas em deuses marítimos
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="background:#cfe9f6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
+            <svg width="22" height="22" fill="none" stroke="#0b2e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          Danças, rituais e arte inspirados no oceano
+        </div>
+
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="background:#cfe9f6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:10px;">
+            <svg width="22" height="22" fill="none" stroke="#0b2e4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M3 9l9-6 9 6"/>
+              <path d="M9 22V12h6v10"/>
+            </svg>
+          </div>
+          Arquitetura adaptada ao ambiente insular
+        </div>
+      </div>
+
+      <p style="margin-top:40px; font-size:18px; color:#222; font-weight:600; max-width:620px;">
+        O oceano é mais que paisagem — é fonte de alimento, estrada,
+        proteção e identidade cultural.
+      </p>
+    </div>
+
+    <!-- IMAGEM -->
+    <img src="oceano.jpg" style="flex:1; max-width:520px; border-radius:20px; box-shadow:0 8px 26px rgba(0,0,0,0.12);">
+  </div>
+
+  <!-- SEGUNDA PARTE -->
+  <div style="width:100%; margin-top:140px; text-align:center;">
+
+    <h1 style="font-family:'Playfair Display', serif; font-size:52px; color:#0b2e4d;">Culturas Oceânicas do Mundo</h1>
+    <div style="width:90px; height:4px; background:#1b77c5; border-radius:4px; margin:20px auto 18px auto;"></div>
+
+    <p style="font-size:18px; color:#5a5a5a; margin-bottom:60px;">
+      Conheça os povos que construíram suas identidades em harmonia com o mar
+    </p>
+
+    <!-- GRID -->
+    <div style="width:90%; max-width:1400px; margin:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:30px;">
+
+      <!-- CARD 1 -->
+      <div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+        <div style="position:relative;">
+          <img src="Polinesia.jpg" style="width:100%; height:180px; object-fit:cover;">
+          <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">Oceania</span>
+        </div>
+
+        <div style="padding:22px 24px;">
+          <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Polinésia</h3>
+          <p style="font-size:15px; color:#555; line-height:1.6;">
+            Abrange povos como havaianos,
+            samoanos e taitianos. São
+            conhecidos por técnicas avançadas
+            de navegação baseadas em
+            estrelas, correntes marítimas e
+            aves.
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+        <div style="position:relative;">
+          <img src="micronesia.jpg" style="width:100%; height:180px; object-fit:cover;">
+          <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">Oceania</span>
+        </div>
+
+        <div style="padding:22px 24px;">
+          <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Micronésia</h3>
+          <p style="font-size:15px; color:#555; line-height:1.6;">
+            Região formada por pequenas ilhas
+            com forte dependência da pesca. A
+            navegação micronésia é uma das
+            mais antigas do mundo.
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+        <div style="position:relative;">
+          <img src="melanesia.jpg" style="width:100%; height:180px; object-fit:cover;">
+          <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">Oceania</span>
+        </div>
+
+        <div style="padding:22px 24px;">
+          <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Melanésia</h3>
+          <p style="font-size:15px; color:#555; line-height:1.6;">
+            Inclui Fiji, Papua-Nova Guiné e Ilhas
+            Salomão. Sua arte é marcada por
+            esculturas, máscaras e pintura
+            corporal tradicional.
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+        <div style="position:relative;">
+          <img src="povos.jpg" style="width:100%; height:180px; object-fit:cover;">
+        <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">Pacífico</span>
+        </div>
+
+        <div style="padding:22px 24px;">
+          <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Povos Mares do Sul</h3>
+          <p style="font-size:15px; color:#555; line-height:1.6;">
+           São sociedades insulares que
+           preservam danças cerimoniais,
+           artesanato e símbolos ligados ao
+           mar. Muitos ainda utilizam barcos
+           tradicionais para transporte.
+          </p>
+        </div>
+      </div>
+     <!-- CARD 5 -->
+<div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+  <div style="position:relative;">
+    <img src="pacifico.jpg" style="width:100%; height:180px; object-fit:cover;">
+    <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">Pacífico</span>
+  </div>
+
+  <div style="padding:22px 24px;">
+    <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Povos do Pacífico</h3>
+    <p style="font-size:15px; color:#555; line-height:1.6;">
+      Diversos grupos distribuídos por
+      um dos maiores oceanos do
+      planeta. Possuem tradições de
+      oralidade, astronomia, navegação e
+      rituais marítimos.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+  <div style="position:relative;">
+    <img src="asiaticos.jpg" style="width:100%; height:180px; object-fit:cover;">
+    <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">Ásia</span>
+  </div>
+
+  <div style="padding:22px 24px;">
+    <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Povos Costeiros Asiáticos</h3>
+    <p style="font-size:15px; color:#555; line-height:1.6;">
+      Como japoneses, filipinos e
+      indonésios. Dependem do mar para
+      pesca, comércio e culinária.
+      Mitologias incluem dragões
+      marinhos e espíritos das águas.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 7 -->
+<div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+  <div style="position:relative;">
+    <img src="africa.jpg" style="width:100%; height:180px; object-fit:cover;">
+    <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">África</span>
+  </div>
+
+  <div style="padding:22px 24px;">
+    <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Povos Costeiros Africanos</h3>
+    <p style="font-size:15px; color:#555; line-height:1.6;">
+     Culturas presentes no leste e oeste
+     da África. Rituais ligados ao mar,
+     como celebrações à divindade
+     Iyemanjá. Pesca artesanal e
+     comércio marítimo são
+     fundamentais.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 8 -->
+<div class="culture-card" style="background:white; border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.08); text-align:left; transition: transform 0.3s ease;">
+  <div style="position:relative;">
+    <img src="navegadores.jpg" style="width:100%; height:180px; object-fit:cover;">
+    <span style="position:absolute; top:12px; right:12px; background:#003359; color:white; padding:4px 12px; border-radius:6px; font-size:13px;">Global</span>
+  </div>
+
+  <div style="padding:22px 24px;">
+    <h3 style="font-size:22px; margin-bottom:12px; color:#0b2e4d;">Navegadores Ancestrais</h3>
+    <p style="font-size:15px; color:#555; line-height:1.6;">
+     Povos que dominaram os mares
+     usando técnicas tradicionais de
+     navegação, construção de
+     embarcações e conhecimento
+     profundo das correntes e ventos
+     oceânicos.
+    </p>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+
+</section>
+
+<script>
+  // Efeito hover para inflar o box inteiro (imagem + texto)
+  const cultureCards = document.querySelectorAll('.culture-card');
+  
+  cultureCards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transform = 'scale(1.1)';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'scale(1)';
+    });
+  });
+</script>
+
+
+
+<!-- NOVA PÁGINA PARA ISOLAR A PRÓXIMA SESSÃO -->
+<div style="
+  width: 100%;
+  height: 200vh;
+  display: block;
+"></div>
+
+<!-- CURIOSIDADES -->
+<section id="curiosidades" style="padding:120px 0; background:#f5faff;">
+
+  <div style="text-align:center; margin-bottom:60px;">
+    <h1 style="
+      font-family: 'Playfair Display', serif;
+      font-size:54px;
+      color:#0b2e4d;
+      line-height:1.15;
+      margin: 0 auto;
+      display: inline-block;
+    ">
+      Curiosidades Oceânicas
+    </h1>
+
+    <!-- Barra -->
+    <div style="
+      width:90px;
+      height:4px;
+      background:#1b77c5;
+      border-radius:4px;
+      margin:18px auto 40px auto;
+    "></div>
+
+    <p style="
+      font-family: 'Inter', sans-serif;
+      font-size:18px;
+      color:#52606d;
+      margin-top:20px;
+    ">
+      Fatos fascinantes sobre os povos do mar
+    </p>
+  </div>
+
+  <!-- GRID DOS CARDS -->
+  <div style="
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:24px;
+  ">
+
+    <!-- CARD 1 -->
+    <div class="curiosity-card" style="
+      background:#cceffc;
+      width:350px;
+      border-radius:16px;
+      padding:28px;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    ">
+      <div style="
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        background:#005b94;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:22px;
+      ">💡</div>
+
+      <p style="font-family:'Inter', sans-serif; font-size:16px; color:#0b2e4d; line-height:1.5;">
+        A Polinésia foi colonizada usando navegação sem bússola.
+      </p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="curiosity-card" style="
+      background:#cceffc;
+      width:350px;
+      border-radius:16px;
+      padding:28px;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    ">
+      <div style="
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        background:#005b94;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:22px;
+      ">💡</div>
+
+      <p style="font-family:'Inter', sans-serif; font-size:16px; color:#0b2e4d; line-height:1.5;">
+        Algumas culturas identificam o caminho no mar pela cor das ondas.
+      </p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="curiosity-card" style="
+      background:#cceffc;
+      width:350px;
+      border-radius:16px;
+      padding:28px;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    ">
+      <div style="
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        background:#005b94;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:22px;
+      ">💡</div>
+
+      <p style="font-family:'Inter', sans-serif; font-size:16px; color:#0b2e4d; line-height:1.5;">
+        Há canoas que podem viajar mais de 3.000 km sem instrumentos modernos.
+      </p>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="curiosity-card" style="
+      background:#cceffc;
+      width:350px;
+      border-radius:16px;
+      padding:28px;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    ">
+      <div style="
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        background:#005b94;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:22px;
+      ">💡</div>
+
+      <p style="font-family:'Inter', sans-serif; font-size:16px; color:#0b2e4d; line-height:1.5;">
+        Diversas mitologias oceânicas possuem deuses protetores do mar.
+      </p>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="curiosity-card" style="
+      background:#cceffc;
+      width:350px;
+      border-radius:16px;
+      padding:28px;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      box-shadow:0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    ">
+      <div style="
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        background:#005b94;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:22px;
+      ">💡</div>
+
+      <p style="font-family:'Inter', sans-serif; font-size:16px; color:#0b2e4d; line-height:1.5;">
+        O “triângulo polinésio” cobre mais de 30 milhões de km².
+      </p>
+    </div>
+
+  </div>
+</section>
+<script>
+    // Efeito de hover nos cards de curiosidades
+const curiosityCards = document.querySelectorAll('.curiosity-card');
+
+curiosityCards.forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'scale(1.05)'; // Aumenta o card quando o mouse passa sobre ele
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'scale(1)'; // Restaura o card ao tamanho original
+  });
+});
+
+</script>
+
+
+ <!-- SUSTENTABILIDADE -->
+<section id="sustentabilidade" style="padding:120px 0; background:#f5faff;">
+
+  <div style="text-align:center; margin-bottom:60px;">
+    <h1 style="
+      font-family: 'Playfair Display', serif;
+      font-size:54px;
+      color:#0b2e4d;
+      line-height:1.15;
+    ">
+      Sustentabilidade Oceânica
+    </h1>
+
+    <div style="
+      width:90px;
+      height:4px;
+      background:#1b77c5;
+      border-radius:4px;
+      margin:18px auto 40px auto;
+    "></div>
+
+    <p style="
+      font-family: 'Inter', sans-serif;
+      font-size:18px;
+      color:#52606d;
+      margin-top:20px;
+    ">
+      A preservação dos oceanos é urgente
+    </p>
+  </div>
+
+  <!-- CONTAINER PRINCIPAIS AMEAÇAS E AÇÕES IMPORTANTES -->
+  <div style="display: flex; justify-content: space-between; margin: 0 10%;">
+
+    <!-- PRINCIPAIS AMEAÇAS -->
+    <div style="flex: 1; padding: 20px;">
+      <h2 style="font-size: 24px; color:#0b2e4d; margin-bottom: 30px;">Principais Ameaças</h2>
+
+      <!-- Cartões de Ameaças -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <div style="background:#fff3f3; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #d9534f;">
+          <div style="width: 30px; height: 30px; background-color: #d9534f; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2L19 21 12 17 5 21 12 2z" /></svg>
+          </div>
+          Poluição plástica
+        </div>
+
+        <div style="background:#fff3f3; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #d9534f;">
+          <div style="width: 30px; height: 30px; background-color: #d9534f; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2L19 21 12 17 5 21 12 2z" /></svg>
+          </div>
+          Pesca excessiva
+        </div>
+
+        <div style="background:#fff3f3; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #d9534f;">
+          <div style="width: 30px; height: 30px; background-color: #d9534f; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2L19 21 12 17 5 21 12 2z" /></svg>
+          </div>
+          Mudanças climáticas
+        </div>
+
+        <div style="background:#fff3f3; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #d9534f;">
+          <div style="width: 30px; height: 30px; background-color: #d9534f; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2L19 21 12 17 5 21 12 2z" /></svg>
+          </div>
+          Branqueamento de corais
+        </div>
+
+        <div style="background:#fff3f3; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #d9534f;">
+          <div style="width: 30px; height: 30px; background-color: #d9534f; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 2L19 21 12 17 5 21 12 2z" /></svg>
+          </div>
+          Degradação costeira
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇÕES IMPORTANTES -->
+    <div style="flex: 1; padding: 20px;">
+      <h2 style="font-size: 24px; color:#0b2e4d; margin-bottom: 30px;">Ações Importantes</h2>
+
+      <!-- Cartões de Ações -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <div style="background:#e8f5fe; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #5bc0de;">
+          <div style="width: 30px; height: 30px; background-color: #5bc0de; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <span style="color:white; font-size: 18px;">1</span>
+          </div>
+          Reduzir lixo
+        </div>
+
+        <div style="background:#e8f5fe; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #5bc0de;">
+          <div style="width: 30px; height: 30px; background-color: #5bc0de; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <span style="color:white; font-size: 18px;">2</span>
+          </div>
+          Apoiar pesca sustentável
+        </div>
+
+        <div style="background:#e8f5fe; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #5bc0de;">
+          <div style="width: 30px; height: 30px; background-color: #5bc0de; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <span style="color:white; font-size: 18px;">3</span>
+          </div>
+          Preservar recifes
+        </div>
+
+        <div style="background:#e8f5fe; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #5bc0de;">
+          <div style="width: 30px; height: 30px; background-color: #5bc0de; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <span style="color:white; font-size: 18px;">4</span>
+          </div>
+          Educar as comunidades
+        </div>
+
+        <div style="background:#e8f5fe; padding: 16px 20px; border-radius: 8px; display: flex; align-items: center; border-left: 5px solid #5bc0de;">
+          <div style="width: 30px; height: 30px; background-color: #5bc0de; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+            <span style="color:white; font-size: 18px;">5</span>
+          </div>
+          Proteger tradições culturais ligadas ao mar
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- NOVA PÁGINA PARA ISOLAR A PRÓXIMA SESSÃO -->
+<div style="
+  width: 100%;
+  height: 30vh;
+  display: block;
+"></div>
+  <!-- GALERIA -->
+<section id="galeria" style="padding:120px 0; background:#f5faff; text-align:center;">
+
+  <h1 style="font-family: 'Playfair Display', serif; font-size:54px; color:#0b2e4d; line-height:1.15;">
+    Galeria Oceânica
+  </h1>
+
+  <div style="
+    width:90px;
+    height:4px;
+    background:#1b77c5;
+    border-radius:4px;
+    margin:18px auto 40px auto;
+  "></div>
+
+  <p style="font-family: 'Inter', sans-serif; font-size:18px; color:#52606d;">
+    Explore a beleza e biodiversidade dos oceanos
+  </p>
+
+  <!-- GRID DA GALERIA (8 IMAGENS) -->
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap:20px; margin-top:40px;">
+
+    <!-- IMAGEM 1 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="coral.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          Corais Vibrantes<br><span style="font-size: 14px;">Coral</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEM 2 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="vida.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          Vida Marinha <br><span style="font-size: 14px;">Fauna</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEM 3 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="cardume.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          Cardume no Refice <br><span style="font-size: 14px;">Biodiversidade</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEM 4 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="profundo.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          Oceano Profundo <br><span style="font-size: 14px;">Fauna</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEM 5 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="tortugas.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          Tartaruga Marinha <br><span style="font-size: 14px;">Fauna</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEM 6 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="tubas.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          Tubarões <br><span style="font-size: 14px;">Fauna</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEM 7 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="polvo.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          Moluscos <br><span style="font-size: 14px;">Fauna</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGEM 8 -->
+    <div style="position: relative; overflow: hidden; border-radius: 12px;">
+      <img src="agua-viva.jpg" style="width:100%; height:100%; object-fit:cover; transition: transform 0.3s ease; border-radius: 12px;">
+      <div style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;">
+        <div style="text-align: center; color: white; font-size: 22px; font-weight: bold;">
+          agua-viva <br><span style="font-size: 14px;">Fauna</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  // Efeito de hover
+  const galleryItems = document.querySelectorAll('div[style*="position: relative"]');
+  
+  galleryItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const overlay = item.querySelector('div');
+      overlay.style.opacity = '1';
+      item.querySelector('img').style.transform = 'scale(1.1)';
+    });
+    
+    item.addEventListener('mouseleave', () => {
+      const overlay = item.querySelector('div');
+      overlay.style.opacity = '0';
+      item.querySelector('img').style.transform = 'scale(1)';
+    });
+  });
+</script>
+
+<!-- NOVA PÁGINA PARA ISOLAR A PRÓXIMA SESSÃO -->
+<div style="
+  width: 100%;
+  height: 30vh;
+  display: block;
+"></div>
+
+<!-- FOOTER -->
+<footer style="background-color:#003359; color:white; text-align:center; padding:30px 0; font-family: 'Inter', sans-serif;">
+
+  <div style="margin-bottom:15px;">
+    <div style="font-size:22px; font-weight: 700; display: flex; justify-content: center; align-items: center;">
+      <span style="margin-right: 8px;">🌊</span>
+      Culturas Oceânicas
+    </div>
+    <p style="font-size:14px;">IFPI na Praça</p>
+  </div>
+
+  <div style="border-top: 1px solid #ffffff3b; margin: 15px 0; width: 25%; margin-left: auto; margin-right: auto;"></div>
+
+  <p style="font-size:12px; margin-top: 10px;">
+    Desenvolvido pela Turma do 2º Ano de Informática — IFPI<br>
+    Projeto IFPI na Praça — 2025
+  </p>
+
+  <p style="font-size:10px; margin-top: 10px;">
+    Este site foi criado como parte de uma iniciativa educacional do Instituto Federal do Piauí para promover
+    conhecimento sobre culturas oceânicas e sustentabilidade marinha.
+  </p>
+
+</footer>
+
+<script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+   // Botão Explorar → vai para a seção "Sobre"
+document.getElementById('explorarBtn').addEventListener('click', () => {
+  document.querySelector('#sobre').scrollIntoView({ behavior: 'smooth' });
+});
+
+    // Links ativos
+    const links = document.querySelectorAll('nav ul li a');
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
